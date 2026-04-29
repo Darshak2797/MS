@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materials Science – Exam Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #141720;
+    --surface2: #1c2030;
+    --border: #2a2f42;
+    --accent: #4f8ef7;
+    --accent2: #f7c948;
+    --accent3: #52d48b;
+    --accent4: #f77a4f;
+    --accent5: #c64ff7;
+    --text: #e8ecf5;
+    --muted: #8892a8;
+    --tag: #1e2640;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0d1830 0%, #141720 50%, #1a1030 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 40px 28px;
+    position: sticky; top: 0; z-index: 100;
+  }
+  header h1 { font-size: 1.5rem; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+  header p { color: var(--muted); font-size: 0.82rem; margin-top: 4px; }
+  .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #f7c948, #f7a248);
+    color: #1a0f00;
+    font-size: 0.7rem; font-weight: 700;
+    padding: 2px 10px; border-radius: 20px;
+    margin-left: 10px; vertical-align: middle;
+    letter-spacing: 0.05em;
+  }
+
+  /* NAVBAR */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex; gap: 2px; overflow-x: auto;
+  }
+  nav button {
+    background: none; border: none; color: var(--muted);
+    font-family: 'Sora', sans-serif; font-size: 0.78rem; font-weight: 600;
+    padding: 14px 18px; cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  nav button:hover { color: var(--text); }
+  nav button.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* MAIN */
+  main { max-width: 1080px; margin: 0 auto; padding: 40px 40px 80px; }
+
+  /* SECTION */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* CHAPTER HEADING */
+  .ch-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: var(--accent); letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .ch-title {
+    font-size: 2rem; font-weight: 700; color: var(--text);
+    letter-spacing: -0.03em; margin-bottom: 6px;
+  }
+  .ch-desc { color: var(--muted); font-size: 0.88rem; margin-bottom: 36px; }
+
+  /* CARD */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: #3a4060; }
+  .card-title {
+    font-size: 1.05rem; font-weight: 700;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .card-title .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  @media(max-width:700px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  /* MINI CARD */
+  .mini-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .mini-title { font-size: 0.82rem; font-weight: 700; color: var(--accent2); margin-bottom: 8px; }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin-top: 12px; }
+  th {
+    background: var(--surface2); color: var(--accent2);
+    font-weight: 600; padding: 10px 14px; text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.76rem; letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(79,142,247,0.04); }
+
+  /* LIST */
+  ul.styled { list-style: none; padding: 0; }
+  ul.styled li {
+    padding: 5px 0 5px 20px;
+    position: relative; color: var(--text); font-size: 0.87rem;
+  }
+  ul.styled li::before {
+    content: '›'; position: absolute; left: 0;
+    color: var(--accent); font-weight: 700;
+  }
+
+  /* KEY-VALUE */
+  .kv { display: flex; flex-direction: column; gap: 6px; }
+  .kv-row { display: flex; gap: 8px; font-size: 0.84rem; }
+  .kv-key { color: var(--accent2); font-weight: 600; min-width: 140px; flex-shrink: 0; }
+  .kv-val { color: var(--text); }
+
+  /* FORMULA BOX */
+  .formula {
+    background: #0a1428;
+    border: 1px solid #2040a0;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    color: #a0c4ff;
+    margin: 10px 0;
+  }
+
+  /* TAG */
+  .tag {
+    display: inline-block;
+    background: var(--tag);
+    color: var(--accent);
+    font-size: 0.7rem; font-weight: 600;
+    padding: 2px 9px; border-radius: 4px;
+    margin-right: 6px; margin-bottom: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    background: linear-gradient(135deg, rgba(79,142,247,0.08), rgba(79,142,247,0.03));
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 0.86rem;
+  }
+  .highlight.yellow { border-left-color: var(--accent2); background: linear-gradient(135deg, rgba(247,201,72,0.08), transparent); }
+  .highlight.green { border-left-color: var(--accent3); background: linear-gradient(135deg, rgba(82,212,139,0.08), transparent); }
+  .highlight.orange { border-left-color: var(--accent4); background: linear-gradient(135deg, rgba(247,122,79,0.08), transparent); }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 28px 0; }
+
+  /* EXAM TIP */
+  .exam-tip {
+    background: linear-gradient(135deg, rgba(247,201,72,0.1), rgba(247,122,79,0.05));
+    border: 1px solid rgba(247,201,72,0.3);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 0.84rem;
+  }
+  .exam-tip strong { color: var(--accent2); }
+
+  h3 { font-size: 0.95rem; font-weight: 700; color: var(--accent3); margin: 18px 0 8px; }
+  h4 { font-size: 0.85rem; font-weight: 700; color: var(--accent2); margin: 14px 0 6px; }
+
+  /* COLOR DOTS BY CHAPTER */
+  .c5 { background: var(--accent3); }
+  .c7d { background: var(--accent); }
+  .c7s { background: var(--accent5); }
+  .c7m { background: #f77a4f; }
+  .c7p { background: var(--accent2); }
+  .c8mg { background: #52c4d4; }
+  .c8nm { background: var(--accent3); }
+  .c8of { background: var(--accent); }
+  .c8sc { background: var(--accent5); }
+
+  .progress-bar {
+    display: flex; gap: 6px; margin-bottom: 32px; flex-wrap: wrap;
+  }
+  .progress-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 0.72rem; font-weight: 600;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Materials Science — MME1101/MME1102 <span class="badge">EXAM READY</span></h1>
+  <p>B.E.-I · EEE · MSU Baroda &nbsp;|&nbsp; Ch 5: Ceramics & Composites · Ch 7: Dielectrics, Semiconductors, Magnetics, Piezo · Ch 8: Advanced Materials</p>
+</header>
+
+<nav id="navbar">
+  <button class="active" onclick="show('home',this)">🏠 Overview</button>
+  <button onclick="show('ceramics',this)">⬡ Ceramics</button>
+  <button onclick="show('composites',this)">⊞ Composites</button>
+  <button onclick="show('dielectric',this)">⚡ Dielectrics</button>
+  <button onclick="show('semiconductor',this)">⬡ Semiconductors</button>
+  <button onclick="show('magnetic',this)">🧲 Magnetic</button>
+  <button onclick="show('piezo',this)">◈ Piezoelectric</button>
+  <button onclick="show('metallic',this)">⬡ Metallic Glass</button>
+  <button onclick="show('nano',this)">· Nano Materials</button>
+  <button onclick="show('optical',this)">◉ Optical Fiber</button>
+  <button onclick="show('super',this)">✦ Superconductors</button>
+</nav>
+
+<main>
+
+<!-- HOME -->
+<div class="section active" id="home">
+  <div class="ch-label">COMPLETE EXAM GUIDE</div>
+  <div class="ch-title">Materials Science</div>
+  <div class="ch-desc">Everything from your lecture slides, organised topic-by-topic for fast revision.</div>
+
+  <div class="grid-3">
+    <div class="mini-card" style="cursor:pointer" onclick="show('ceramics', document.querySelectorAll('nav button')[1])">
+      <div class="mini-title" style="color:var(--accent3)">⬡ CH 5 — Ceramics</div>
+      <ul class="styled">
+        <li>Crystal structure & radius ratio</li>
+        <li>Refractories (Acid/Basic/Neutral)</li>
+        <li>Types of Glass & processing</li>
+      </ul>
+    </div>
+    <div class="mini-card" style="cursor:pointer" onclick="show('composites', document.querySelectorAll('nav button')[2])">
+      <div class="mini-title" style="color:var(--accent3)">⊞ CH 5 — Composites</div>
+      <ul class="styled">
+        <li>PMC, MMC, CMC</li>
+        <li>Rule of Mixture formulas</li>
+        <li>Classification & Applications</li>
+      </ul>
+    </div>
+    <div class="mini-card" style="cursor:pointer" onclick="show('dielectric', document.querySelectorAll('nav button')[3])">
+      <div class="mini-title" style="color:var(--accent)">⚡ CH 7 — Dielectrics</div>
+      <ul class="styled">
+        <li>Dipole moment μ = q·x</li>
+        <li>Solid, Liquid, Gas types</li>
+        <li>Properties & applications</li>
+      </ul>
+    </div>
+    <div class="mini-card" style="cursor:pointer" onclick="show('semiconductor', document.querySelectorAll('nav button')[4])">
+      <div class="mini-title" style="color:var(--accent5)">⬡ CH 7 — Semiconductors</div>
+      <ul class="styled">
+        <li>Intrinsic: Si, Ge</li>
+        <li>N-type (donor) / P-type (acceptor)</li>
+        <li>Energy band diagrams</li>
+      </ul>
+    </div>
+    <div class="mini-card" style="cursor:pointer" onclick="show('magnetic', document.querySelectorAll('nav button')[5])">
+      <div class="mini-title" style="color:var(--accent4)">🧲 CH 7 — Magnetic</div>
+      <ul class="styled">
+        <li>Dia / Para / Ferromagnetic</li>
+        <li>Hysteresis loop & coercivity</li>
+        <li>Hard vs Soft magnets</li>
+      </ul>
+    </div>
+    <div class="mini-card" style="cursor:pointer" onclick="show('piezo', document.querySelectorAll('nav button')[6])">
+      <div class="mini-title" style="color:var(--accent2)">◈ CH 7 — Piezoelectric</div>
+      <ul class="styled">
+        <li>Direct & converse effect</li>
+        <li>BaTiO₃, PZT materials</li>
+        <li>Sensors, actuators, energy</li>
+      </ul>
+    </div>
+    <div class="mini-card" style="cursor:pointer" onclick="show('metallic', document.querySelectorAll('nav button')[7])">
+      <div class="mini-title" style="color:#52c4d4">⬡ CH 8 — Metallic Glass</div>
+      <ul class="styled">
+        <li>Amorphous, no long-range order</li>
+        <li>Rapid cooling (200–20000 K/s)</li>
+        <li>High strength, low hysteresis</li>
+      </ul>
+    </div>
+    <div class="mini-card" style="cursor:pointer" onclick="show('nano', document.querySelectorAll('nav button')[8])">
+      <div class="mini-title" style="color:var(--accent3)">· CH 8 — Nanomaterials</div>
+      <ul class="styled">
+        <li>1–100 nm scale</li>
+        <li>Carbon nanotubes, fullerenes</li>
+        <li>Medical, electronics, coatings</li>
+      </ul>
+    </div>
+    <div class="mini-card" style="cursor:pointer" onclick="show('optical', document.querySelectorAll('nav button')[9])">
+      <div class="mini-title" style="color:var(--accent)">◉ CH 8 — Optical Fiber</div>
+      <ul class="styled">
+        <li>Total Internal Reflection</li>
+        <li>Core, Cladding, Buffer</li>
+        <li>Single-mode vs Multi-mode</li>
+      </ul>
+    </div>
+    <div class="mini-card" style="cursor:pointer" onclick="show('super', document.querySelectorAll('nav button')[10])">
+      <div class="mini-title" style="color:var(--accent5)">✦ CH 8 — Superconductors</div>
+      <ul class="styled">
+        <li>Zero resistance below Tc</li>
+        <li>Meissner effect</li>
+        <li>Type I vs Type II</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exam-tip" style="margin-top:28px">
+    <strong>⚡ Exam Strategy:</strong> Focus on definitions, properties comparisons, and formulas. For each topic, know: (1) Definition, (2) Types/Classification, (3) Key Properties, (4) Applications. Tables and bullet lists are your best friends in answers.
+  </div>
+</div>
+
+<!-- CERAMICS -->
+<div class="section" id="ceramics">
+  <div class="ch-label">CHAPTER 5</div>
+  <div class="ch-title">Ceramic Materials</div>
+  <div class="ch-desc">Inorganic non-metallic compounds with ionic/covalent bonds, optimised by thermal treatment.</div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c5"></span>Introduction & Characteristics</div>
+    <div class="highlight yellow">Ceramics = compounds between metallic & non-metallic elements. Word from Greek <em>keramikos</em> = "burnt stuff".</div>
+    <div class="grid-2" style="margin-top:16px">
+      <div>
+        <h4>Key Properties</h4>
+        <ul class="styled">
+          <li>Stable at high temperature</li>
+          <li>Hard, strong, dense</li>
+          <li>Stronger in compression</li>
+          <li>Low ductility & impact strength</li>
+          <li>Excellent dielectric property</li>
+          <li>Resistant to chemicals (except strong acids/alkalis)</li>
+          <li>Compounds of metals + non-metals</li>
+          <li>Held by ionic/covalent bonds</li>
+          <li>Generally electric insulators</li>
+          <li>Brittle behaviour</li>
+          <li>Resistant to corrosion</li>
+          <li>Poor machinability</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Classification by Composition</h4>
+        <div class="tag">Oxides</div><div class="tag">Carbides</div><div class="tag">Sulfides</div><div class="tag">Nitrides</div>
+        <h4 style="margin-top:14px">Classification by Application</h4>
+        <div class="tag">Glasses</div><div class="tag">Clay Products</div><div class="tag">Refractories</div>
+        <div class="tag">Abrasives</div><div class="tag">Cements</div><div class="tag">Advanced Ceramics</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c5"></span>Crystal Structure</div>
+    <div class="kv">
+      <div class="kv-row"><span class="kv-key">Bond type</span><span class="kv-val">Mixed (Ionic + Covalent)</span></div>
+      <div class="kv-row"><span class="kv-key">Structure</span><span class="kv-val">Composed of anions (–) and cations (+) instead of neutral atoms</span></div>
+      <div class="kv-row"><span class="kv-key">Cations</span><span class="kv-val">Give up electrons → positively charged (smaller radius)</span></div>
+      <div class="kv-row"><span class="kv-key">Anions</span><span class="kv-val">Take electrons → negatively charged (larger radius)</span></div>
+      <div class="kv-row"><span class="kv-key">Stability rule</span><span class="kv-val">Crystal must be electrically neutral; all anions around cation must be in contact with cation</span></div>
+      <div class="kv-row"><span class="kv-key">Coordination No.</span><span class="kv-val">Number of anions in contact with each cation</span></div>
+    </div>
+    <h4>Radius Ratio Table (Rc/Ra)</h4>
+    <table>
+      <tr><th>CN</th><th>Rc/Ra Range</th><th>Geometry</th><th>Structure/Example</th></tr>
+      <tr><td>2</td><td>&lt; 0.155</td><td>Linear</td><td>—</td></tr>
+      <tr><td>3</td><td>0.155–0.225</td><td>Triangular</td><td>—</td></tr>
+      <tr><td>4</td><td>0.225–0.414</td><td>Tetrahedral</td><td>Zinc blend (ZnS), Diamond cubic</td></tr>
+      <tr><td>6</td><td>0.414–0.732</td><td>Octahedral</td><td>Rock salt (NaCl)</td></tr>
+      <tr><td>8</td><td>0.732–1.0</td><td>Cubic</td><td>CsCl, Fluorite (CaF₂), Anti-fluorite</td></tr>
+    </table>
+    <h4>Crystal Structure Types</h4>
+    <div class="kv">
+      <div class="kv-row"><span class="kv-key">AX Type</span><span class="kv-val">Equal cation/anion charge. Ex: NaCl (CN=6), CsCl (CN=8), ZnO, SiC</span></div>
+      <div class="kv-row"><span class="kv-key">AmXp Type</span><span class="kv-val">Unequal charges. AX₂: CaF₂, ThO₂, ZrO₂ (CN=8, Rc/Ra=0.8)</span></div>
+      <div class="kv-row"><span class="kv-key">ABX₃ Type</span><span class="kv-val">Two cation types. Ex: BaTiO₃ (Perovskite)</span></div>
+      <div class="kv-row"><span class="kv-key">AB₂X₄ Type</span><span class="kv-val">Ex: Spinel — MgAl₂O₄</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c5"></span>Refractories</div>
+    <div class="highlight">Refractories = ceramic materials designed to withstand very high temperatures. Used in ovens, kilns, furnaces, steam boilers, reactors. <strong>All refractories are ceramics, but not all ceramics are refractories.</strong></div>
+    <h4>Property Requirements</h4>
+    <ul class="styled">
+      <li>Withstand high temperatures (up to 2150°C)</li>
+      <li>Withstand thermal shocks (sudden heating/cooling)</li>
+      <li>Resist abrasion & rough usage</li>
+      <li>Minimum thermal expansion/contraction</li>
+      <li>Resist fluxing action of slags & corrosive gases</li>
+      <li>Good heat insulating properties</li>
+      <li>Chemically inactive at elevated temperatures</li>
+      <li>Low electrical conductivity (for electric furnaces)</li>
+      <li>Impermeable to gas and liquids</li>
+      <li>High melting temperature</li>
+    </ul>
+    <h4>Types of Refractories</h4>
+    <table>
+      <tr><th>Type</th><th>Attacked by</th><th>Used where</th><th>Examples</th></tr>
+      <tr><td><strong>Acid</strong></td><td>Alkalis</td><td>Acidic slag/atmosphere</td><td>SiO₂ (Silica), ZrO₂ (Zirconia), Aluminosilicate, Fireclay</td></tr>
+      <tr><td><strong>Basic</strong></td><td>Acid slags</td><td>Alkaline furnace linings</td><td>MgO (Magnesia), Dolomite, CaO</td></tr>
+      <tr><td><strong>Neutral</strong></td><td>Neither</td><td>Acidic or basic environments</td><td>Carbon graphite (most inert), Cr₂O₃ (Chromite), Alumina</td></tr>
+    </table>
+    <div class="highlight green">Graphite is the <strong>least reactive</strong> neutral refractory — used in metallurgical furnaces where oxidation can be controlled.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c5"></span>Glasses</div>
+    <div class="highlight">Glass = inorganic product of fusion cooled to a rigid condition <strong>without crystallisation</strong>. Key characteristic: <strong>amorphous structure</strong> with random molecular orientation.</div>
+    <h4>Glass vs Crystalline Solid (Cooling)</h4>
+    <div class="kv">
+      <div class="kv-row"><span class="kv-key">Crystalline path</span><span class="kv-val">Liquid A → cools to B → phase change at Tm (BC, shows shrinkage) → crystalline state C → cools to D</span></div>
+      <div class="kv-row"><span class="kv-key">Glassy path</span><span class="kv-val">Liquid A → no definite transition point → path AEF → becomes super-cooled liquid → viscous rubby → rigid brittle glassy state F</span></div>
+      <div class="kv-row"><span class="kv-key">Tg</span><span class="kv-val">Glass transition temperature (no sharp transition; depends on composition)</span></div>
+    </div>
+    <h4>Types of Glass</h4>
+    <table>
+      <tr><th>Type</th><th>Composition</th><th>Key Property</th><th>Uses</th></tr>
+      <tr><td>Soda-lime-silica</td><td>SiO₂ + Na₂O + CaO (+MgO)</td><td>~90% of all glass. Transparent, high thermal expansion</td><td>Windows, bottles, jars, light bulbs</td></tr>
+      <tr><td>Borosilicate (Pyrex)</td><td>SiO₂ + B₂O₃ + Na₂O + Al₂O₃</td><td>Low thermal expansion, thermal shock resistant</td><td>Reagent bottles, beakers, cookware</td></tr>
+      <tr><td>Aluminosilicate</td><td>SiO₂ + Alumina(16-20) + Lime + MgO + BaO + B₂O₃</td><td>Scratch resistant, high strength</td><td>Mobile device screens (Gorilla Glass)</td></tr>
+      <tr><td>Lead glass</td><td>SiO₂ + PbO(18-40) + K₂O + Na₂O + ZnO + Alumina</td><td>High refractive index, absorbs high-energy radiation</td><td>Cathode ray tubes, optical lenses, radiation shielding</td></tr>
+      <tr><td>Fused silica</td><td>99% SiO₂</td><td>Very low thermal expansion, excellent thermal shock resistance</td><td>Crucibles, furnace linings (high-temp applications)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c5"></span>Processing of Ceramics</div>
+    <div class="highlight orange">High-temperature stability makes conventional fabrication routes unsuitable → most ceramics made via <strong>powder processing</strong>.</div>
+    <div class="kv">
+      <div class="kv-row"><span class="kv-key">Step 1: Powder Synthesis</span><span class="kv-val">Crushing, grinding, separating impurities, blending powders</span></div>
+      <div class="kv-row"><span class="kv-key">Step 2: Green Component</span><span class="kv-val">Tape casting, slip casting, extrusion, injection moulding, cold/hot compaction</span></div>
+      <div class="kv-row"><span class="kv-key">Step 3: Sintering/Firing</span><span class="kv-val">Diffusion of particles at contact points; volatile matter burns off → final dense product</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPOSITES -->
+<div class="section" id="composites">
+  <div class="ch-label">CHAPTER 5</div>
+  <div class="ch-title">Composite Materials</div>
+  <div class="ch-desc">Two or more materials with different properties combined to achieve superior combined properties.</div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c5"></span>Introduction</div>
+    <div class="highlight">Composite = combination of ≥2 materials (different physical/chemical properties) giving better properties than individual components.</div>
+    <div class="grid-2" style="margin-top:16px">
+      <div>
+        <h4>Key Points</h4>
+        <ul class="styled">
+          <li>Multiphase materials</li>
+          <li>Both constituents present in reasonable proportion</li>
+          <li>Composite = <strong>Matrix</strong> + <strong>Reinforcement phase</strong></li>
+          <li>Two phases separated by an interface</li>
+        </ul>
+        <h4>Alloy vs Composite</h4>
+        <ul class="styled">
+          <li>Alloy = homogeneous solid solution (uniform properties everywhere)</li>
+          <li>Composite = two phases with distinct interface</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Disadvantages</h4>
+        <ul class="styled">
+          <li>Anisotropic properties</li>
+          <li>Polymer-based composites attacked by chemicals/solvents</li>
+          <li>Generally expensive</li>
+          <li>Manufacturing methods slow and costly</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c5"></span>Classification</div>
+    <div class="grid-2">
+      <div>
+        <h4>By Matrix Material</h4>
+        <div class="tag">PMC</div> Polymer Matrix Composites<br><br>
+        <div class="tag">MMC</div> Metal Matrix Composites<br><br>
+        <div class="tag">CMC</div> Ceramic Matrix Composites
+        <h4 style="margin-top:16px">By Origin</h4>
+        <div class="tag">Natural</div><div class="tag">Man-made</div>
+      </div>
+      <div>
+        <h4>By Construction Pattern</h4>
+        <div class="tag">Agglomerated</div><div class="tag">Reinforced</div>
+        <div class="tag">Laminated</div><div class="tag">Surface coated</div>
+        <h4 style="margin-top:16px">By Reinforcement Method</h4>
+        <div class="tag">Particle reinforced</div><div class="tag">Fiber reinforced</div><div class="tag">Structural</div>
+        <div style="font-size:0.82rem; color:var(--muted); margin-top:6px">Fiber types: Continuous, Discontinuous (Aligned / Randomly oriented)</div>
+        <div style="font-size:0.82rem; color:var(--muted)">Structural types: Laminates, Sandwich panels</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c5"></span>Types of Matrix Composites</div>
+    <table>
+      <tr><th>Type</th><th>Matrix</th><th>Reinforcement</th><th>Advantages</th><th>Applications</th></tr>
+      <tr>
+        <td><strong>PMC</strong></td>
+        <td>Polymer resins (epoxies, phenolics, polyurethanes, polyamides)</td>
+        <td>Glass, aramid, carbon fibres</td>
+        <td>Low density, high specific strength/stiffness</td>
+        <td>Aircraft, automobiles, electronics, medical</td>
+      </tr>
+      <tr>
+        <td><strong>MMC</strong></td>
+        <td>Ductile metals: Al, Mg, Cu</td>
+        <td>Carbon, SiC, boron, alumina, refractory metals (short/long fibres or particles)</td>
+        <td>High operating temp, non-flammable, chemical resistance vs PMC</td>
+        <td>Aerospace, automotive, construction, sports</td>
+      </tr>
+      <tr>
+        <td><strong>CMC</strong></td>
+        <td>C, Al₂O₃, SiC, Mullite</td>
+        <td>Whisker or fibre</td>
+        <td>Improved fracture toughness, fatigue resistance</td>
+        <td>Rocket nozzles, turbine blades, nuclear reactors, combustion chambers</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c5"></span>Rule of Mixture — Key Formulas</div>
+    <h4>Mass Density of Composite</h4>
+    <div class="formula">ρ_c = ρ_m · f_m + ρ_r · f_r</div>
+    <p style="font-size:0.82rem; color:var(--muted)">Where ρ = density, f = volume fraction, subscripts: c=composite, m=matrix, r=reinforcement</p>
+    <div class="formula">General: ρ_c = Σ(f_i · ρ_i)  for i = 1 to n</div>
+    <h4>Modulus of Elasticity (parallel to fibres)</h4>
+    <div class="formula">E_c = f_m · E_m + f_r · E_r</div>
+    <div class="highlight yellow">Same rule applies to electrical and thermal properties of composites.</div>
+    <div class="exam-tip"><strong>⚠️ Exam Note:</strong> The Rule of Mixture formula for density and modulus of elasticity is a very commonly asked numerical/derivation question. Know the formula and terms clearly.</div>
+  </div>
+</div>
+
+<!-- DIELECTRICS -->
+<div class="section" id="dielectric">
+  <div class="ch-label">CHAPTER 7</div>
+  <div class="ch-title">Dielectric Materials</div>
+  <div class="ch-desc">Materials with permanent electric dipole moments, primarily used to store electrical energy.</div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c7d"></span>Introduction</div>
+    <div class="highlight">All dielectrics are <strong>electrical insulators</strong>. Ex: Mica, glass, plastic, water, polar molecules.</div>
+    <div class="kv" style="margin-top:12px">
+      <div class="kv-row"><span class="kv-key">Dipole</span><span class="kv-val">Entity where equal +ve and –ve charges are separated by a small distance</span></div>
+      <div class="kv-row"><span class="kv-key">Dipole Moment (μ_e)</span><span class="kv-val">μ_e = q · x (units: Coulomb·meter)</span></div>
+      <div class="kv-row"><span class="kv-key">Dielectric Constant (ε_r)</span><span class="kv-val">Ratio of permittivity of medium to permittivity of free space. Dimensionless. Determines material characteristics.</span></div>
+    </div>
+    <div class="formula">μ_e = q · x &nbsp;&nbsp;&nbsp; (Dipole Moment)</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c7d"></span>Types of Dielectric Materials</div>
+    <h3>1. Solid Dielectrics</h3>
+    <table>
+      <tr><th>Material</th><th>Composition</th><th>Key Property</th><th>Application</th></tr>
+      <tr><td><strong>Mica</strong></td><td>Silicate of Al, soda, potash, magnesia</td><td>Rigid, tough, high dielectric strength, moisture resistant</td><td>Irons, hot plates, toasters</td></tr>
+      <tr><td><strong>Glass</strong></td><td>Fusion of SiO₂, ZnO, MgO</td><td>Brittle, hard, good dielectric strength</td><td>Capacitors, radio/TV dielectric tubes</td></tr>
+      <tr><td><strong>Asbestos</strong></td><td>Magnesium silicate (natural)</td><td>Low dielectric strength</td><td>Insulating paper, tape, cloth</td></tr>
+      <tr><td><strong>Rubber</strong></td><td>Organic polymer (natural/synthetic)</td><td>Good electrical, thermal, tensile properties</td><td>Wire insulation</td></tr>
+      <tr><td><strong>Ceramics</strong></td><td>Silicates, aluminates, oxides, carbides</td><td>Hard, strong, excellent dielectric & mechanical properties</td><td>Insulators in switches, plug holders, capacitors</td></tr>
+    </table>
+    <h3>2. Liquid Dielectrics</h3>
+    <table>
+      <tr><th>Type</th><th>Examples</th><th>Uses</th></tr>
+      <tr><td>Mineral Insulating Oil</td><td>Transformer oil, cable oil, capacitor oil</td><td>Cooling + insulation in transformers, capacitors</td></tr>
+      <tr><td>Synthetic Insulating Oil</td><td>Askarels, aroclors</td><td>High voltage transformers (fire-resistant, longer life)</td></tr>
+      <tr><td>Miscellaneous</td><td>Vaseline, vegetable oils, silicon liquids</td><td>Same as mineral oils; silicon stable up to 200°C</td></tr>
+    </table>
+    <h3>3. Gaseous Dielectrics</h3>
+    <table>
+      <tr><th>Gas</th><th>Property</th><th>Use</th></tr>
+      <tr><td>Air</td><td>Dielectric loss ≈ 0; constant increases with pressure</td><td>Air condensers; low voltage only</td></tr>
+      <tr><td>Nitrogen</td><td>Prevents oxidation</td><td>Cables, capacitors under pressure</td></tr>
+      <tr><td>SF₆ (Sulphur Hexafluoride)</td><td>Superior cooling vs air/N₂</td><td>High voltage switchgear</td></tr>
+      <tr><td>Inert gases</td><td>Stable, non-reactive</td><td>Electronic and discharge tubes</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c7d"></span>Properties of a Good Dielectric</div>
+    <div class="grid-2">
+      <ul class="styled">
+        <li>High resistivity (reduce leakage current)</li>
+        <li>High dielectric strength</li>
+        <li>High mechanical strength</li>
+        <li>High fire resistance</li>
+      </ul>
+      <ul class="styled">
+        <li>Low thermal expansion</li>
+        <li>High thermal conductivity</li>
+        <li>Low dielectric loss</li>
+        <li>Low water absorption</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SEMICONDUCTORS -->
+<div class="section" id="semiconductor">
+  <div class="ch-label">CHAPTER 7</div>
+  <div class="ch-title">Intrinsic & Extrinsic Semiconductors</div>
+  <div class="ch-desc">Materials with conductivities between metals and insulators (10⁻⁴ to 10⁺⁴ S/m). Bipolar — two charge carriers.</div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c7s"></span>Introduction</div>
+    <div class="kv">
+      <div class="kv-row"><span class="kv-key">Conductivity range</span><span class="kv-val">10⁻⁴ to 10⁺⁴ Siemens/meter</span></div>
+      <div class="kv-row"><span class="kv-key">Bipolar</span><span class="kv-val">Current carried by two charge carriers of opposite sign (electrons + holes)</span></div>
+      <div class="kv-row"><span class="kv-key">Valence electrons</span><span class="kv-val">4 (Si, Ge) — distributed among outermost s and p orbitals</span></div>
+      <div class="kv-row"><span class="kv-key">Hybridisation</span><span class="kv-val">sp³ → 4 covalent bonds → tetrahedral arrangement → <strong>Diamond cubic crystal structure</strong></span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c7s"></span>Intrinsic (Pure) Semiconductors</div>
+    <div class="highlight">No impurities. Acts as <strong>insulator at 0K</strong>, conductor at higher temperature.</div>
+    <div class="kv" style="margin-top:12px">
+      <div class="kv-row"><span class="kv-key">Examples</span><span class="kv-val">Silicon (Si), Germanium (Ge) — 4th group elements</span></div>
+      <div class="kv-row"><span class="kv-key">Structure</span><span class="kv-val">Diamond cubic crystalline</span></div>
+      <div class="kv-row"><span class="kv-key">Carrier generation</span><span class="kv-val">Energy supplied → electron moves from valence band to conduction band → electron-hole pair generated</span></div>
+      <div class="kv-row"><span class="kv-key">Key equality</span><span class="kv-val">Number of conduction electrons = Number of holes in valence band</span></div>
+      <div class="kv-row"><span class="kv-key">Fermi level</span><span class="kv-val">Located at midgap (between Ec and Ev)</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c7s"></span>Extrinsic Semiconductors</div>
+    <div class="grid-2">
+      <div class="mini-card">
+        <div class="mini-title">N-Type (Donor)</div>
+        <ul class="styled">
+          <li>Doped with <strong>pentavalent</strong> element (P, As, Sb — 5th group)</li>
+          <li>4 electrons → covalent bonds; 5th electron weakly bound</li>
+          <li>5th electron released at low thermal energy</li>
+          <li>Donor level: just below conduction band</li>
+          <li><strong>Majority carriers: Electrons</strong></li>
+          <li>Minority carriers: Holes</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <div class="mini-title">P-Type (Acceptor)</div>
+        <ul class="styled">
+          <li>Doped with <strong>trivalent</strong> element (Al, Ga, In — 3rd group)</li>
+          <li>3 electrons → covalent bonds; needs 1 more → creates a hole</li>
+          <li>Indium accepts extra electron → acceptor level</li>
+          <li>Acceptor level: just above valence band</li>
+          <li><strong>Majority carriers: Holes</strong></li>
+          <li>Minority carriers: Electrons</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exam-tip" style="margin-top:16px"><strong>Memory trick:</strong> N = Negative charge carrier (electrons) from pentavalent (5 valence e⁻). P = Positive hole from trivalent (3 valence e⁻).</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c7s"></span>Applications</div>
+    <div class="grid-3">
+      <div><div class="tag">OLED displays</div><br><span style="font-size:0.82rem">Organic LEDs — thinner, brighter, flexible</span></div>
+      <div><div class="tag">Solar Cells</div><br><span style="font-size:0.82rem">Polymer absorbs light → e⁻/hole → C₆₀ captures electron</span></div>
+      <div><div class="tag">RFID</div><br><span style="font-size:0.82rem">Organic nano-RF identification devices — passive, no scanner needed</span></div>
+    </div>
+    <h4>Advantages</h4>
+    <ul class="styled">
+      <li>Can act as conductor or insulator by changing temperature</li>
+      <li>Light weight, small, cheap</li>
+      <li>Used in computers, electrical appliances, modern devices</li>
+    </ul>
+  </div>
+</div>
+
+<!-- MAGNETIC -->
+<div class="section" id="magnetic">
+  <div class="ch-label">CHAPTER 7</div>
+  <div class="ch-title">Magnetic Materials</div>
+  <div class="ch-desc">Materials that interact with magnetic fields — classified as diamagnetic, paramagnetic, or ferromagnetic.</div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c7m"></span>Key Definitions</div>
+    <div class="kv">
+      <div class="kv-row"><span class="kv-key">Magnetic Dipole Moment (M)</span><span class="kv-val">M = m × l (pole strength × separation). SI unit: A·m². Direction: South → North.</span></div>
+      <div class="kv-row"><span class="kv-key">Magnetic Intensity (H)</span><span class="kv-val">Magnetising force; H = B/μ. SI unit: A/m. cgs: oersted.</span></div>
+      <div class="kv-row"><span class="kv-key">Magnetic Flux Density (B)</span><span class="kv-val">B = μH. SI: T (Tesla) or Wb/m². cgs: gauss (1 gauss = 10⁻⁴ T).</span></div>
+      <div class="kv-row"><span class="kv-key">Magnetic Permeability (μ)</span><span class="kv-val">μ = B/H. Ratio of flux density to field intensity. SI: T·m·A⁻¹ (H/m).</span></div>
+      <div class="kv-row"><span class="kv-key">Relative Permeability (μ_r)</span><span class="kv-val">μ_r = μ/μ₀ (ratio to vacuum permeability).</span></div>
+      <div class="kv-row"><span class="kv-key">Magnetic Susceptibility (χ_m)</span><span class="kv-val">χ_m = I/H (ratio of magnetisation to applied field). Unitless. Relation: μ_r = 1 + χ_m</span></div>
+      <div class="kv-row"><span class="kv-key">Intensity of Magnetisation (I)</span><span class="kv-val">I = M/V (dipole moment per unit volume). SI: A/m.</span></div>
+      <div class="kv-row"><span class="kv-key">Curie Temperature (Tc)</span><span class="kv-val">Temperature above which ferromagnetic material loses its magnetic properties (domain structure destroyed). Fe: 1000K, Co: 1400K, Ni: 600K.</span></div>
+    </div>
+    <div class="formula">B = μH &nbsp;|&nbsp; M = m·l &nbsp;|&nbsp; χ_m = I/H &nbsp;|&nbsp; μ_r = 1 + χ_m</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c7m"></span>Comparison: Dia, Para & Ferro</div>
+    <table>
+      <tr><th>Property</th><th>Diamagnetic</th><th>Paramagnetic</th><th>Ferromagnetic</th></tr>
+      <tr><td>χ_m value</td><td>Negative</td><td>Small positive</td><td>Large positive</td></tr>
+      <tr><td>μ_r</td><td>Slightly &lt; 1</td><td>Slightly &gt; 1</td><td>Very large (»1)</td></tr>
+      <tr><td>Effect of temp</td><td>Independent</td><td>χ_m ∝ 1/T (Curie's Law)</td><td>Above Tc → paramagnetic</td></tr>
+      <tr><td>Attracted by field?</td><td>Weakly repelled</td><td>Weakly attracted</td><td>Strongly attracted</td></tr>
+      <tr><td>Examples</td><td>Bi, Cu, Pb, water</td><td>Al, Pt, Mn, O₂</td><td>Fe, Co, Ni</td></tr>
+    </table>
+    <div class="highlight yellow">
+      <strong>Curie's Law:</strong> χ_m = C/T (magnetic susceptibility inversely proportional to absolute temperature)
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c7m"></span>Hysteresis Loop</div>
+    <div class="highlight">The I–H curve (magnetisation vs magnetising force) for ferromagnetic materials.</div>
+    <div class="kv" style="margin-top:12px">
+      <div class="kv-row"><span class="kv-key">Retentivity (OB)</span><span class="kv-val">Residual magnetism remaining when H is reduced to zero after saturation</span></div>
+      <div class="kv-row"><span class="kv-key">Coercivity (OC)</span><span class="kv-val">Negative magnetising force needed to bring I back to zero (demagnetise)</span></div>
+      <div class="kv-row"><span class="kv-key">Loop area</span><span class="kv-val">Represents energy loss per cycle (dissipated as heat)</span></div>
+      <div class="kv-row"><span class="kv-key">Saturation</span><span class="kv-val">Point A where I reaches maximum regardless of increasing H</span></div>
+    </div>
+    <h4>Hard vs Soft Magnets</h4>
+    <table>
+      <tr><th>Property</th><th>Hard (Permanent)</th><th>Soft (Temporary)</th></tr>
+      <tr><td>Magnetisation</td><td>Difficult to demagnetise</td><td>Easy to magnetise/demagnetise</td></tr>
+      <tr><td>Retentivity</td><td>High</td><td>Low</td></tr>
+      <tr><td>Coercivity</td><td>High</td><td>Low</td></tr>
+      <tr><td>Hysteresis loss</td><td>High (thick loop)</td><td>Low (thin loop)</td></tr>
+      <tr><td>Susceptibility/Permeability</td><td>Low</td><td>High</td></tr>
+      <tr><td>Use</td><td>Permanent magnets</td><td>Transformer cores, electromagnets</td></tr>
+      <tr><td>Example</td><td>Steel</td><td>Soft iron</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- PIEZOELECTRIC -->
+<div class="section" id="piezo">
+  <div class="ch-label">CHAPTER 7</div>
+  <div class="ch-title">Piezoelectric Materials</div>
+  <div class="ch-desc">Materials that generate electric charge under mechanical stress, and deform when electric field is applied.</div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c7p"></span>Piezoelectric Effect</div>
+    <div class="grid-2">
+      <div>
+        <div class="highlight">
+          <strong>Direct Effect:</strong> Mechanical stress → electric charge separation (charge generated in response to stress)
+        </div>
+        <div class="highlight yellow" style="margin-top:8px">
+          <strong>Converse Effect:</strong> Electric field applied → mechanical stress/strain produced
+        </div>
+      </div>
+      <div>
+        <h4>Working Principle</h4>
+        <ul class="styled">
+          <li>Positive and negative charges symmetrically distributed in crystal</li>
+          <li>Ceramics must be "poled" first (DC voltage applied) to align domains</li>
+          <li>Pressure applied → negative charge on expanded side, positive on compressed side</li>
+          <li>Pressure relieved → current flows through material</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exam-tip"><strong>Key:</strong> Occurs in insulating materials without a centre of symmetry. The effect is reversible.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c7p"></span>Piezoelectric Materials</div>
+    <div class="grid-2">
+      <div>
+        <h4>Natural</h4>
+        <div class="tag">Quartz</div><div class="tag">Rochelle salt</div><div class="tag">Topaz</div>
+        <div class="tag">Cane sugar</div><div class="tag">Collagen</div><div class="tag">DNA</div>
+        <div class="tag">Wood</div><div class="tag">Tendon</div>
+      </div>
+      <div>
+        <h4>Man-made Ceramics (Most Important)</h4>
+        <div class="tag" style="color:var(--accent2)">BaTiO₃</div> Barium titanate — <em>first piezoelectric ceramic discovered</em><br><br>
+        <div class="tag" style="color:var(--accent2)">PZT</div> Pb[Zr_xTi_{1-x}]O₃ — <em>most common in use today</em><br><br>
+        <div class="tag">LiNbO₃</div> Lithium niobate
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c7p"></span>Applications</div>
+    <div class="grid-3">
+      <div class="mini-card">
+        <div class="mini-title">Sensors</div>
+        <ul class="styled">
+          <li>Microphones, pick-ups</li>
+          <li>Pressure & force sensors</li>
+          <li>Strain gauge</li>
+          <li>Sonar wave detection</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <div class="mini-title">Actuators</div>
+        <ul class="styled">
+          <li>Loudspeakers</li>
+          <li>Piezoelectric motors (high-precision stepper replacement)</li>
+          <li>Nano-positioning in AFM/STM</li>
+          <li>Valves</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <div class="mini-title">Power & Other</div>
+        <ul class="styled">
+          <li>Cigarette lighter</li>
+          <li>Energy harvesting (vibrations)</li>
+          <li>Inkjet printers (ink ejection)</li>
+          <li>Diesel fuel injectors (common rail)</li>
+          <li>Piezosurgery (minimally invasive)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- METALLIC GLASS -->
+<div class="section" id="metallic">
+  <div class="ch-label">CHAPTER 8</div>
+  <div class="ch-title">Metallic Glass</div>
+  <div class="ch-desc">Metal alloys with amorphous (disordered) structure — no long-range atomic order.</div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c8mg"></span>Introduction</div>
+    <div class="highlight">Metallic glasses share properties of both metals and glasses. They are <strong>amorphous</strong> — homogeneous composition, no crystal structure. Generally superior corrosion resistance.</div>
+    <h4>Types</h4>
+    <div class="grid-2">
+      <div class="mini-card">
+        <div class="mini-title">Metal-Metal Glasses</div>
+        Examples: Ni-Nb, Mg-Zn, Cu-Zr
+      </div>
+      <div class="mini-card">
+        <div class="mini-title">Metal-Metalloid Glasses</div>
+        Metals (Fe, Co, Ni) + Metalloids (B, Si, C, P)
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c8mg"></span>Preparation</div>
+    <div class="highlight orange">
+      Molten metal cooled <strong>rapidly at 200 to 20,000 K/s</strong> (depends on metal). Atoms do not have enough time/energy to rearrange for crystal nucleation → amorphous structure retained.
+    </div>
+    <div class="kv" style="margin-top:12px">
+      <div class="kv-row"><span class="kv-key">Techniques</span><span class="kv-val">Spraying, Spinning, Laser deposition</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c8mg"></span>Properties & Applications</div>
+    <div class="grid-2">
+      <div>
+        <h4>Properties</h4>
+        <ul class="styled">
+          <li>High strength but lighter in weight</li>
+          <li>Ductile, malleable, brittle, opaque</li>
+          <li>Very high hardness</li>
+          <li>Very high fracture toughness</li>
+          <li>High elasticity</li>
+          <li>High corrosion resistance</li>
+          <li><strong>Soft magnetic material</strong> → easy magnetisation/demagnetisation</li>
+          <li>Narrow hysteresis loop → low hysteresis energy loss</li>
+          <li>High electrical resistivity → low eddy current loss</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Applications</h4>
+        <ul class="styled">
+          <li>Transformer core material in high-power transformers</li>
+          <li>Cryothermometers, magnetoresistance sensors, computer memory (high resistivity + near-zero temp coefficient of resistance)</li>
+          <li>Nuclear waste containers (magnetic properties not affected by irradiation)</li>
+          <li>Magnets for fusion reactors and Maglev trains</li>
+          <li>Watch cases (no allergic reactions)</li>
+          <li>Cutting and surgical instruments</li>
+          <li>Tape recorder heads, springs, standard resistances</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NANO MATERIALS -->
+<div class="section" id="nano">
+  <div class="ch-label">CHAPTER 8</div>
+  <div class="ch-title">Nano Materials</div>
+  <div class="ch-desc">Materials with dimensions in the 1–100 nm range exhibiting novel physical, chemical, and biological properties.</div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c8nm"></span>Definition & Scale</div>
+    <div class="highlight">
+      <strong>1 nm = 10⁻⁹ m</strong> (one-billionth of a meter). The word nano comes from Greek <em>nannos</em> (dwarf). At nanoscale, properties differ fundamentally from bulk matter or individual atoms.
+    </div>
+    <div class="kv" style="margin-top:12px">
+      <div class="kv-row"><span class="kv-key">1 nm</span><span class="kv-val">~10 hydrogen atoms side-by-side; width of a few atoms/small molecule</span></div>
+      <div class="kv-row"><span class="kv-key">100 nm</span><span class="kv-val">~size of a virus</span></div>
+      <div class="kv-row"><span class="kv-key">1 μm</span><span class="kv-val">~size of a bacterium</span></div>
+      <div class="kv-row"><span class="kv-key">100 μm</span><span class="kv-val">~width of a human hair</span></div>
+    </div>
+    <h4>Formal Definition (NNI)</h4>
+    <div class="highlight yellow">Understanding and control of matter at dimensions of roughly 1 to 100 nm, where unique phenomena enable novel applications — involving imaging, measuring, modelling, and manipulating matter at this scale.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c8nm"></span>Historical Milestones</div>
+    <table>
+      <tr><th>Year</th><th>Event</th></tr>
+      <tr><td>1959</td><td>Richard Feynman's famous talk: "There's Plenty of Room at the Bottom" at APS</td></tr>
+      <tr><td>1974</td><td>Norio Taniguchi coins the term "Nanotechnology"</td></tr>
+      <tr><td>1981</td><td>IBM develops Scanning Tunneling Microscope (STM)</td></tr>
+      <tr><td>1985</td><td>Buckminsterfullerene C₆₀ (Buckyball) discovered at Rice University (Smalley, Curl, Kroto — Nobel Prize 1996)</td></tr>
+      <tr><td>1991</td><td>Carbon nanotube discovered by S. Iijima</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c8nm"></span>Categories of Nanomaterials</div>
+    <div class="grid-3">
+      <div class="tag">Carbon-based (CNT, Fullerenes)</div>
+      <div class="tag">Metal & Alloys</div>
+      <div class="tag">Nanoceramics</div>
+      <div class="tag">Nanocomposites</div>
+      <div class="tag">Nano-glasses</div>
+      <div class="tag">Nano-polymers</div>
+      <div class="tag">Biological nanomaterials</div>
+    </div>
+    <h4>Carbon Nanotubes (CNT) — Key Material</h4>
+    <ul class="styled">
+      <li>100× stronger than steel (amazing mechanical properties)</li>
+      <li>Best electrical and thermal conductors discovered</li>
+      <li>Can be conductors OR semiconductors</li>
+      <li>Highly porous → used in hydrogen fuel cells</li>
+      <li>Building block of nanocomputing</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c8nm"></span>Applications</div>
+    <table>
+      <tr><th>Field</th><th>Applications</th></tr>
+      <tr><td>Electronics</td><td>Faster computers, flash drives, LCDs, LEDs, thin film batteries, flexible electronics</td></tr>
+      <tr><td>Medicine</td><td>Drug delivery, biosensors for cancer diagnostics, artificial tissues, blood analysers</td></tr>
+      <tr><td>Coatings</td><td>Self-cleaning, scratch-resistant, anti-icing, antimicrobial, UV protection, waterproofing</td></tr>
+      <tr><td>Sports</td><td>Tennis rackets, golf clubs, bats with CNT-reinforced composites</td></tr>
+      <tr><td>Textiles</td><td>Stain-repellent, wrinkle-resistant, colour-changing fabrics</td></tr>
+      <tr><td>Antimicrobial</td><td>Silver nanoparticles kill 99% bacteria (Samsung Silver Nano wash)</td></tr>
+      <tr><td>Automotive</td><td>Mercedes nano-coating for 3× scratch resistance</td></tr>
+      <tr><td>Capacitors</td><td>Barium titanate nanoparticles — less material for same capacitance</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- OPTICAL FIBER -->
+<div class="section" id="optical">
+  <div class="ch-label">CHAPTER 8</div>
+  <div class="ch-title">Optical Fiber</div>
+  <div class="ch-desc">Flexible, transparent glass/plastic fiber that transmits light via Total Internal Reflection.</div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c8of"></span>Introduction</div>
+    <div class="kv">
+      <div class="kv-row"><span class="kv-key">Definition</span><span class="kv-val">Flexible, transparent fiber (silica or plastic, slightly thicker than human hair) that transmits light between two ends</span></div>
+      <div class="kv-row"><span class="kv-key">Advantage over metal</span><span class="kv-val">Less signal loss, immune to electromagnetic interference</span></div>
+      <div class="kv-row"><span class="kv-key">First demonstrated</span><span class="kv-val">Guiding of light by refraction — Colladon and Babinet, Paris, early 1840s</span></div>
+      <div class="kv-row"><span class="kv-key">Material</span><span class="kv-val">Silica (SiO₂), Plastic, Fluoride, Phosphates</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c8of"></span>Structure of Optical Fiber</div>
+    <div class="grid-2">
+      <div class="kv">
+        <div class="kv-row"><span class="kv-key">Core</span><span class="kv-val">Central tube of optically transparent dielectric. Carries light. Diameter: 5–100 μm (single-mode: 8 μm)</span></div>
+        <div class="kv-row"><span class="kv-key">Cladding</span><span class="kv-val">Outer optical material surrounding core. Has lower refractive index than core. Keeps light in core via TIR. Diameter: 125 μm</span></div>
+        <div class="kv-row"><span class="kv-key">Buffer Coating</span><span class="kv-val">Plastic coating (silicon rubber) protecting fiber. Typical diameter after coating: 250–300 μm</span></div>
+        <div class="kv-row"><span class="kv-key">Jacket</span><span class="kv-val">Outer protective layer. ~400 μm dia.</span></div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-title">Single-mode Fiber Dimensions</div>
+        <div class="kv">
+          <div class="kv-row"><span class="kv-key">Core</span><span class="kv-val">8 μm</span></div>
+          <div class="kv-row"><span class="kv-key">Cladding</span><span class="kv-val">125 μm</span></div>
+          <div class="kv-row"><span class="kv-key">Buffer</span><span class="kv-val">250 μm</span></div>
+          <div class="kv-row"><span class="kv-key">Jacket</span><span class="kv-val">400 μm</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c8of"></span>Working Principle — Total Internal Reflection (TIR)</div>
+    <div class="highlight">When a ray of light travels from a <strong>denser to rarer medium</strong> at an angle of incidence <strong>greater than the critical angle</strong>, it reflects back into the same medium. In optical fiber, rays undergo repeated TIR until they emerge from the other end — even if fiber is bent.</div>
+    <h4>Modes of Propagation</h4>
+    <div class="grid-2">
+      <div class="mini-card">
+        <div class="mini-title">Single Mode</div>
+        Only one path for light. Loss: 0.4 dB/km or less. Used for long distances.
+      </div>
+      <div class="mini-card">
+        <div class="mini-title">Multi Mode</div>
+        More than one path. Graded-index multimode: 2–4 dB/km. Plastic fiber: several hundred dB/km.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c8of"></span>Communication System Components</div>
+    <div class="kv">
+      <div class="kv-row"><span class="kv-key">Information source</span><span class="kv-val">Provides electrical signal to transmitter</span></div>
+      <div class="kv-row"><span class="kv-key">Electrical transmitter</span><span class="kv-val">Drives optical source; modulates light wave carrier</span></div>
+      <div class="kv-row"><span class="kv-key">Optical source</span><span class="kv-val">Electrical-to-optical conversion (semiconductor laser or LED)</span></div>
+      <div class="kv-row"><span class="kv-key">Optical cable</span><span class="kv-val">Transmission medium</span></div>
+      <div class="kv-row"><span class="kv-key">Optical detector</span><span class="kv-val">Optical-to-electrical conversion (photodiode, phototransistor, photoconductor)</span></div>
+      <div class="kv-row"><span class="kv-key">Electrical receiver</span><span class="kv-val">Signal processing at receiver end</span></div>
+      <div class="kv-row"><span class="kv-key">Destination</span><span class="kv-val">Final point — receives information as electrical signal</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c8of"></span>Advantages & Disadvantages</div>
+    <div class="grid-2">
+      <div>
+        <h4>Advantages</h4>
+        <ul class="styled">
+          <li>Immense bandwidth</li>
+          <li>Total electrical isolation</li>
+          <li>Very low transmission loss</li>
+          <li>Small size and light weight</li>
+          <li>High signal security</li>
+          <li>Immune to electromagnetic interference</li>
+          <li>No cross-talk between cables</li>
+          <li>Safe in explosive/high-voltage environments</li>
+          <li>Very low power consumption</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Disadvantages</h4>
+        <ul class="styled">
+          <li>System installation very costly</li>
+          <li>Only point-to-point communication</li>
+          <li>Requires precise and costly instruments</li>
+          <li>Splicing is time-consuming</li>
+          <li>Accepts only unipolar codes</li>
+        </ul>
+        <h4>Applications</h4>
+        <ul class="styled">
+          <li>Telecommunications, broadband</li>
+          <li>Medical (endoscopy)</li>
+          <li>Military, civil/consumer/industrial</li>
+          <li>Decorative lighting</li>
+          <li>Routing sunlight in buildings</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUPERCONDUCTORS -->
+<div class="section" id="super">
+  <div class="ch-label">CHAPTER 8</div>
+  <div class="ch-title">Superconducting Materials</div>
+  <div class="ch-desc">Materials whose electrical resistance drops to exactly zero below a critical temperature.</div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c8sc"></span>Key Definitions</div>
+    <div class="kv">
+      <div class="kv-row"><span class="kv-key">Superconductivity</span><span class="kv-val">Phenomenon where electrical resistance of a metal/alloy falls suddenly to ZERO on cooling to extremely low temperature</span></div>
+      <div class="kv-row"><span class="kv-key">Superconductor</span><span class="kv-val">Element, inter-metallic alloy, or compound that conducts electricity without resistance below critical temperature, magnetic field, and applied current</span></div>
+      <div class="kv-row"><span class="kv-key">Critical Temp (Tc)</span><span class="kv-val">Temperature at which resistivity → zero. Above Tc: non-superconducting. Below Tc: superconducting. Ex: Hg → 4.2 K</span></div>
+      <div class="kv-row"><span class="kv-key">Critical Current Density (Jc)</span><span class="kv-val">Maximum current a superconductor can carry without losing superconductivity</span></div>
+      <div class="kv-row"><span class="kv-key">Meissner Effect</span><span class="kv-val">Superconductor exhibits perfect diamagnetic properties — completely excludes all magnetic fields from its interior</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c8sc"></span>Type I vs Type II Superconductors</div>
+    <table>
+      <tr><th>Property</th><th>Type I (Soft)</th><th>Type II (Hard)</th></tr>
+      <tr><td>Diamagnetism</td><td>Perfectly diamagnetic</td><td>Not perfectly — partial flux penetration between Hc₁ and Hc₂</td></tr>
+      <tr><td>Meissner Effect</td><td>Followed strictly</td><td>Not followed strictly</td></tr>
+      <tr><td>Transition to normal state</td><td>Abrupt at Hc (0.1 Tesla)</td><td>Gradual — between Hc₁ and Hc₂</td></tr>
+      <tr><td>Critical magnetic field</td><td>Very low (~0.1 T)</td><td>Very high</td></tr>
+      <tr><td>Practical use</td><td>Limited</td><td>Preferred for most applications</td></tr>
+      <tr><td>Examples</td><td>Al, Pb, Sn, Hg</td><td>Nb-Zr, Nb-Ti, Nb₃Sn, YBa₂Cu₃O₇</td></tr>
+    </table>
+    <div class="highlight green">
+      <strong>Most practically used Type II superconductors:</strong> Nb–Zr, Nb–Ti (alloys) and Nb₃Sn (intermetallic compound).
+    </div>
+    <div class="highlight yellow">
+      <strong>High-Tc Ceramic Superconductor:</strong> YBa₂Cu₃O₇ (YBCO) — discovered 1987 by Paul Chu. Tc ≈ 92 K. Type II, Perovskite crystal structure.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot c8sc"></span>Applications</div>
+    <div class="grid-3">
+      <div class="mini-card">
+        <div class="mini-title">Medical</div>
+        <ul class="styled">
+          <li>MRI/NMR machines</li>
+          <li>Medical imaging techniques</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <div class="mini-title">Transportation</div>
+        <ul class="styled">
+          <li>Maglev trains (magnetic levitation)</li>
+          <li>Electric cars/buses</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <div class="mini-title">Science/Industry</div>
+        <ul class="styled">
+          <li>Particle accelerators</li>
+          <li>Fusion reactors</li>
+          <li>Power transmission (zero loss)</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <div class="mini-title">Computing</div>
+        <ul class="styled">
+          <li>Superconductive films → faster, smaller chips</li>
+          <li>Josephson junctions</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <div class="mini-title">Power</div>
+        <ul class="styled">
+          <li>Generators, motors</li>
+          <li>High-density power transmission</li>
+          <li>Electrical storage</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <div class="mini-title">Military</div>
+        <ul class="styled">
+          <li>Electromagnetic weapons</li>
+          <li>Stealthy ships</li>
+        </ul>
+      </div>
+    </div>
+    <div class="highlight" style="margin-top:16px">
+      <strong>Key advantage:</strong> Can carry large quantities of energy with <strong>no heat loss</strong> and generate strong magnetic fields.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="exam-tip">
+      <strong>⚡ Quick Revision Checklist for Exam:</strong><br><br>
+      ✓ <strong>Ceramics:</strong> Radius ratio table, 3 types of refractories + examples, 5 types of glass + composition<br>
+      ✓ <strong>Composites:</strong> Rule of Mixture formula (density + modulus), PMC/MMC/CMC differences<br>
+      ✓ <strong>Dielectrics:</strong> μ_e = q·x formula, 3 types of solid dielectrics properties<br>
+      ✓ <strong>Semiconductors:</strong> N-type (donor, 5th group), P-type (acceptor, 3rd group), majority/minority carriers<br>
+      ✓ <strong>Magnetic:</strong> Formulas B=μH, χ_m=I/H, μ_r=1+χ_m, Curie's law, Hysteresis loop terms (retentivity, coercivity), Hard vs Soft<br>
+      ✓ <strong>Piezo:</strong> Direct vs converse effect, BaTiO₃ (first), PZT (most common)<br>
+      ✓ <strong>Metallic Glass:</strong> Amorphous, rapid cooling 200–20000 K/s, soft magnetic, low hysteresis loss<br>
+      ✓ <strong>Nano:</strong> 1–100 nm, CNT properties, Feynman 1959, Taniguchi 1974, C₆₀ 1985, CNT 1991<br>
+      ✓ <strong>Optical Fiber:</strong> TIR principle, Core/Cladding/Buffer structure, Single vs Multi mode loss values<br>
+      ✓ <strong>Superconductors:</strong> Tc definition, Meissner effect, Type I vs II, YBCO (Tc≈92K, discovered 1987)
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
